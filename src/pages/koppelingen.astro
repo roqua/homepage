@@ -1,0 +1,22 @@
+---
+import Page from '../layouts/Page.astro'
+---
+<Page title="Koppelingen"
+  intro="Voor EPD-leveranciers en IT-teams. Met een koppeling opent de behandelaar RoQua vanuit het eigen EPD, al ingelogd op het dossier van de juiste cliënt."
+  related={[['Privacy en beveiliging', '/privacy/'], ['Voor zorginstellingen', '/deelnemen/'], ['Technische ondersteuning', '/contact/']]}>
+  <h2 id="techniek">Inloggen en gegevens uitwisselen</h2>
+  <table aria-labelledby="techniek">
+    <thead><tr><th scope="col">Koppeling</th><th scope="col">Werking</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Single sign-on (SSO)</th><td>EPD-leveranciers kunnen SSO inbouwen zonder gebruikers in RoQua te beheren. Bekijk de <a href="https://github.com/roqua/authmac">referentie-implementatie</a>. Voor Epic is er een aparte SSO.</td></tr>
+      <tr><th scope="row">Nedap ONS</th><td>RoQua haalt patiëntgegevens op via de ONS-API. HoNOS+ (ZPM) komt binnen via openEHR.</td></tr>
+      <tr><th scope="row">Beheer</th><td>Beheerders kunnen inloggen via Azure AD of ADFS met OpenID Connect.</td></tr>
+      <tr><th scope="row">REST-API</th><td>Fijnmazige rechten en een Ruby-client (<code>rom_api</code>).</td></tr>
+      <tr><th scope="row">FHIR</th><td>RoQua ondersteunt FHIR voor GGZ-metingen volgens de Nictiz-zib ‘Algemene Meting’ (MedMij, STU3).</td></tr>
+      <tr><th scope="row">HL7 v2</th><td>De bestaande koppeling stuurt patiëntvragen (A19) en uitkomsten (ORU) via Mirth.</td></tr>
+      <tr><th scope="row">Data-exports</th><td>Elke nacht een CSV-export en elk uur een SQLite-export. Het exportschema is openbaar.</td></tr>
+    </tbody>
+  </table>
+  <h2>Technische documentatie</h2>
+  <p>Op <a href="https://docs.roqua.net/">docs.roqua.net</a> vind je de documentatie over koppelingen, inloggen en exports. Voor technische vragen kun je mailen naar <a href="mailto:support@roqua.nl">support@roqua.nl</a>.</p>
+</Page>

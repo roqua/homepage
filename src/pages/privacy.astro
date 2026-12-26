@@ -1,0 +1,26 @@
+---
+import Page from '../layouts/Page.astro'
+---
+<Page title="Privacy en beveiliging"
+  intro="RoQua maakt deel uit van het UMCG, binnen de afdeling Universitair Centrum Psychiatrie (UCP). In de zin van de AVG is RoQua verwerker."
+  related={[['Privacyverklaring van het UMCG', 'https://www.umcg.nl/privacy'], ['Koppelingen', '/koppelingen/'], ['Contact', '/contact/']]}>
+  <h2>Verwerking van gegevens</h2>
+  <p>RoQua heeft verwerkersovereenkomsten met de klanten en met de organisaties waaraan onderzoekers verbonden zijn.</p>
+  <p>De integriteit van vragenlijsten, scores en rapportages weegt even zwaar als vertrouwelijkheid.</p>
+  <h2 id="maatregelen">Beveiliging en hosting</h2>
+  <table aria-labelledby="maatregelen">
+    <thead><tr><th scope="col">Onderdeel</th><th scope="col">Maatregel</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Hosting</th><td>De applicatie en de database draaien op eigen hardware in een serverruimte op het UMCG-terrein in Groningen.</td></tr>
+      <tr><th scope="row">Verbindingen</th><td>Verbindingen zijn versleuteld (SSL/TLS). HL7-verkeer loopt over VPN’s tussen de instelling en RoQua.</td></tr>
+      <tr><th scope="row">Inloggen</th><td>Beheerders loggen in met tweestapsverificatie. Voor cliënten is tweestapsverificatie optioneel.</td></tr>
+      <tr><th scope="row">Scores</th><td>RoQua berekent scores zonder naam, BSN of geboortedatum.</td></tr>
+      <tr><th scope="row">Software</th><td>Een tweede ontwikkelaar beoordeelt elke wijziging in de software. Een geautomatiseerde reeks tests controleert de wijziging ook.</td></tr>
+      <tr><th scope="row">Logbestanden</th><td>Op een centrale server worden logbestanden onveranderbaar gemaakt. Elke dag wordt een ondertekende controlesom vastgelegd. Zo is achteraf te controleren of de bestanden nog intact zijn.</td></tr>
+    </tbody>
+  </table>
+  <h2>Subverwerkers</h2>
+  <p>Voor e-mail gebruikt RoQua SparkPost met een EU-endpoint. Sms-berichten gaan via Spryng in Nederland. Voor ondersteuning gebruikt RoQua Zendesk.</p>
+  <h2>Informatiebeveiliging</h2>
+  <p>RoQua werkt aan een eigen informatiebeveiligingsmanagementsysteem volgens NEN 7510 en ISO/IEC 27001.</p>
+</Page>

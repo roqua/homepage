@@ -1,0 +1,23 @@
+---
+import Page from '../layouts/Page.astro'
+---
+<Page title="Vragenlijsten"
+  intro="RoQua bevat honderden vragenlijsten voor zorg en onderzoek. Je kunt verschillende lijsten combineren in één meting."
+  related={[['Hoe een meting werkt', '/zo-werkt-het/'], ['Voor behandelaars', '/behandelaars/'], ['Voor onderzoekers', '/onderzoek/']]}>
+  <h2 id="bibliotheek">Een selectie uit de bibliotheek</h2>
+  <table aria-labelledby="bibliotheek">
+    <thead><tr><th scope="col">Domein</th><th scope="col">Vragenlijsten</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Uitkomst en klachten</th><td>OQ-45, SQ-48, HoNOS (HoNOS-12, HoNOS65+, HoNOSCA en HoNOS+ ZPM), BSI, UCL, PHQ-8, PHQ-15, GAD-7, BDI-II, HADS, IDS, QIDS, DASS, Y-BOCS, ISI en C-SSRS</td></tr>
+      <tr><th scope="row">Jeugd</th><td>SDQ, CBCL, YSR en TRF</td></tr>
+      <tr><th scope="row">Kwaliteit van leven en functioneren</th><td>EQ-5D, RAND-36, MANSA en MHC-SF</td></tr>
+      <tr><th scope="row">Overig</th><td>AUDIT, MINI, DIVA 2.0, SRS en CANSAS</td></tr>
+    </tbody>
+  </table>
+  <h2>Talen en licenties</h2>
+  <p>De standaardtaal is Nederlands. Een deel van de vragenlijsten is ook beschikbaar in het Engels, Duits, Frans, Servisch en Turks.</p>
+  <p>Voor vragenlijsten waarvoor een licentie nodig is, heeft RoQua overeenkomsten met uitgevers.</p>
+  <h2>Mis je een vragenlijst?</h2>
+  <p>Het team voegt op verzoek vragenlijsten toe. Daarvoor gebruiken we onze eigen beschrijvingstaal Quby. Je instelling hoeft de vragenlijst dus niet zelf te bouwen.</p>
+  <p>Werk je al met RoQua? Gebruik dan het vragenformulier in RoQua. Voor andere vragen kun je <a href="/contact/">contact opnemen met het team</a>.</p>
+</Page>

@@ -1,0 +1,28 @@
+---
+import Page from '../layouts/Page.astro'
+---
+<Page title="Voor onderzoekers"
+  intro="Het UMCG heeft RoQua formeel erkend als onderzoeksinstrument. Je kunt vragenlijsten afnemen binnen één instelling of bij meerdere instellingen tegelijk."
+  related={[['Onderzoeksprojecten', '#projecten'], ['Vragenlijsten', '/vragenlijsten/'], ['Privacy en beveiliging', '/privacy/']]}>
+  <h2>Twee manieren om gegevens te verzamelen</h2>
+  <h3>Via het patiëntendossier</h3>
+  <p>Voor deelnemers die in het elektronisch patiëntendossier (EPD) van de instelling staan, gebruik je dezelfde koppeling als bij Routine Outcome Monitoring (ROM). Dat kan ook bij multicenteronderzoek.</p>
+  <h3>Zonder koppeling met het EPD</h3>
+  <p>Gezonde vrijwilligers hebben bijvoorbeeld vaak geen dossier bij de deelnemende instelling. Voor hen kun je in RoQua een apart dossier gebruiken dat losstaat van het EPD.</p>
+  <h2>Hoe krijg je de gegevens?</h2>
+  <p>Je ontvangt gegevens volgens het getoetste en goedgekeurde datamanagementplan van je onderzoek. Je krijgt geen directe toegang tot de database. RoQua houdt zelf geen toestemmingsregistratie bij. De afdelingen datamanagement van de instellingen filteren de exports voordat je ze ontvangt.</p>
+  <h2 id="projecten">Onderzoeksprojecten</h2>
+  <p>Een selectie van projecten die RoQua gebruiken of hebben gebruikt.</p>
+  <table aria-labelledby="projecten">
+    <thead><tr><th scope="col">Project</th><th scope="col">Achtergrond</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">PETRA</th><td>Gepersonaliseerde dagboekmetingen. RoQua vormt de technische basis voor <a href="https://umcgresearch.org/petra/ontwikkeling">het PETRA-dagboek</a>.</td></tr>
+      <tr><th scope="row">PHAMOUS, ROM-GPS en MOPHAR</th><td>Langlopende studies, volgens het <a href="https://www.rgoc.nl/onderzoek/routine-outcome-quality-assessment-roqua/">Rob Giel Onderzoekcentrum</a>.</td></tr>
+      <tr><th scope="row">NESDA, TRAILS, TRAILS Next en HoeGekIsNL</th><td>Bij HoeGekIsNL is het ICPE van de Rijksuniversiteit Groningen betrokken.</td></tr>
+    </tbody>
+  </table>
+  <aside>
+    <h2>RoQua gebruiken voor je onderzoek?</h2>
+    <p>Bespreek je onderzoeksopzet met het team via <a href="mailto:support@roqua.nl">support@roqua.nl</a>.</p>
+  </aside>
+</Page>
