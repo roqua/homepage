@@ -1,0 +1,18 @@
+{
+  "name": "roqua-homepage",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev --port 4480",
+    "build": "astro build",
+    "preview": "astro preview --port 4480"
+  },
+  "dependencies": {
+    "@fontsource-variable/public-sans": "^6.0.0",
+    "@fontsource/young-serif": "^6.0.0",
+    "astro": "^7.5.3"
+  }
+}

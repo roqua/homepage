@@ -1,48 +1,18 @@
-# RoQua Frontpage
+# RoQua – Licht
 
-Marketing website for RoQua
+Statische Nederlandstalige site met Astro. Gebruik Node.js 24 en npm.
 
-## Development
+```sh
+npm ci && npm run build
+```
 
-1. Checkout the latest master and make sure you have the gems installed and website builds properly (You might run `brew install node` if nanoc complains about missing JavaScript Runtime).
+Serveer de inhoud van `output/` vanaf de root van een statische webserver. Gebruik
+`404.html` als foutpagina. Voor de oude adressen staan er HTML-verwijzingen in
+de uitvoer. De lettertypen Young Serif en Public Sans komen uit de npm-pakketten
+van Fontsource en worden lokaal geserveerd.
 
-   ```bash
-   git pull origin master
-   bundle install
-   bundle exec nanoc compile
-   ```
+`npm run dev` start de ontwikkelomgeving op poort 4480.
 
-2. Start the new branch
-
-   ```bash
-   git checkout -b new-job-opening
-   ```
-
-3. Work on your branch. Make sure it builds properly. Tip: You can use guard to do compiling for you.
-
-   ```bash
-   bundle exec nanoc -W
-   ```
-
-4. Ensure it looks good
-
-   ```bash
-   bundle exec nanoc view
-   open http://localhost:3000
-   ```
-
-5. Push your branch when done.
-
-   ```bash
-   git push -u origin new-job-opening
-   ```
-
-6. Create a new [Pull Request](https://github.com/roqua/roqua_frontpage/compare).
-
-7. Wait until Circle CI is done building.
-
-8. Merge when your changes look good to your team.
-
-## Deployment
-
-Gitlab CI automatically deploys from the primary branch.
+De tijdlijn staat in `src/data/tijdlijn.json`, op volgorde van weergave.
+De kaart in `src/data/kaart.json` is afkomstig uit ontwerp 5, op basis van
+provinciegrenzen van CBS/Kadaster (2024) via cartomap.github.io/nl.

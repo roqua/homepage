@@ -1,13 +1,6 @@
 output
-tmp
+node_modules
+.astro
 .DS_Store
-.bundle
-bin
-crash.log
-/vendor/gems/
-/bin/
-/builds/*.zip
-/.bundle/
-/.idea/
-/.sass-cache/
+.idea/
 .env
