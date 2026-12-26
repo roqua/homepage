@@ -1,0 +1,15 @@
+---
+import map from '../data/kaart.json'
+---
+<svg viewBox={`-30 -30 ${map.breedte+60} ${map.hoogte+55}`} fill="none" aria-hidden="true">
+  {map.rijen.map(row => (
+    <g transform={`translate(0 ${row.y})`}>
+      {row.delen.map(part => <path class={part.regio} d={part.d} />)}
+    </g>
+  ))}
+</svg>
+<style>
+  svg { width: 100%; stroke: var(--coral); stroke-width: 4; stroke-linejoin: round; }
+  .midden { stroke: #df8c04; }
+  .land { stroke: #697394; stroke-width: 2.5; }
+</style>

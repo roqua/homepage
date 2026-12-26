@@ -1,0 +1,115 @@
+---
+import Site from '../layouts/Site.astro'
+import Arrow from '../components/Arrow.astro'
+import Lines from '../components/Lines.astro'
+import Map from '../components/Map.astro'
+import { routes } from '../data/routes'
+
+const projects = ['PETRA', 'NESDA', 'TRAILS', 'TRAILS Next', 'HoeGekIsNL', 'PHAMOUS', 'ROM-GPS', 'MOPHAR']
+---
+<Site title="Samen meten in de GGZ" description="Met RoQua zetten behandelaars en onderzoekers online vragenlijsten uit. Ontwikkeld door en voor de GGZ, zonder winstoogmerk.">
+  <div class="opening">
+    <div class="wrap hero">
+      <div>
+        <h1>Samen meten<br/>in de GGZ<span>.</span></h1>
+        <p class="lead">
+          Met RoQua zetten behandelaars en onderzoekers online vragenlijsten uit.
+          GGZ-instellingen en het UMCG ontwikkelen RoQua samen, zonder winstoogmerk.
+        </p>
+        <a class="action" href="/zo-werkt-het/">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M2 16V4m0 12h16M3 11l5-4 4 3 6-7"/><circle cx="8" cy="7" r="1.5" fill="currentColor"/><circle cx="12" cy="10" r="1.5" fill="currentColor"/>
+          </svg>
+          Probeer een meting
+        </a>
+      </div>
+      <nav class="routes" aria-label="Voor wie">
+        {routes.map(({href, title, detail}) =>
+          <a href={href}>
+            <span>{title}<small>{detail}</small></span>
+            <span class="arrow"><Arrow /></span>
+          </a>
+        )}
+      </nav>
+    </div>
+    <Lines />
+  </div>
+  <section class="cooperation">
+    <div class="wrap duo">
+      <div class="map"><Map /></div>
+      <div>
+        <p class="label">De samenwerking</p>
+        <h2>Van en voor de GGZ</h2>
+        <p>De deelnemende instellingen betalen elk jaar een vast bedrag. Daarmee bekostigen ze het RoQua-team in het UMCG. Elke instelling is vertegenwoordigd in de stuurgroep die het team aanstuurt en controleert.</p>
+        <ul class="participants" aria-label="Deelnemende instellingen">
+          {['GGz Centraal', 'UCP / UMCG', 'GGZ Oost Brabant', 'Accare', 'GGZ Friesland', 'Lentis', 'GGZ Drenthe', 'GGZ WNB'].map(name => <li>{name}</li>)}
+        </ul>
+        <a class="link" href="/over-ons/#tijdlijn">Onze geschiedenis in een tijdlijn <Arrow /></a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap research">
+    <div>
+      <p class="label">Wetenschappelijk onderzoek</p>
+      <h2>Onderzoek met RoQua</h2>
+      <p>Het UMCG erkent RoQua als onderzoeksinstrument. Deze studies gebruiken of gebruikten RoQua.</p>
+      <a class="link" href="/onderzoek/">Meer over onderzoek <Arrow /></a>
+    </div>
+    <ul class="projects">
+      {projects.map(name => <li><a href="/onderzoek/#projecten">{name}</a></li>)}
+    </ul>
+  </section>
+</Site>
+
+<style>
+  .opening { overflow: clip; }
+  .hero, .research, .duo { display: grid; align-items: center; gap: 7%; }
+  .hero, .research { grid-template-columns: 1.15fr 1fr; }
+  .hero { padding-block: clamp(3rem, 5.4vw, 5.25rem) 2rem; }
+  h1 { font-size: clamp(3.6rem, 6.05vw, 5.6rem); line-height: 1.04; letter-spacing: -.042em; }
+  h1 span { color: var(--coral); }
+  .lead { max-width: 32rem; margin-block: 1.5rem 1.9rem; }
+  .routes { border-top: 1px solid var(--rule); }
+  .routes a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding-block: 1.3rem;
+    border-bottom: 1px solid var(--rule);
+    font: 400 clamp(1.575rem, 2.1vw, 2rem)/1.2 var(--serif);
+    letter-spacing: -.02em;
+    text-decoration: none;
+  }
+  .routes small { display: block; font: 400 1rem/1.5 'Public Sans', sans-serif; color: var(--text); letter-spacing: normal; margin-top: .2rem; }
+  .arrow { border: 1px solid #a6a7a5; width: 2.7rem; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; flex: none; }
+  .routes a:is(:hover, :focus-visible) .arrow { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+  .cooperation { background: var(--sand); }
+  .duo, .research { padding-block: var(--space); }
+  .duo { grid-template-columns: .82fr 1.18fr; }
+  .map { width: 94%; max-width: 26rem; margin-inline: auto; }
+  h2 { margin: .8rem 0 1.25rem; }
+  h2 + p { color: var(--text); max-width: 36rem; }
+  .participants { margin: 1.75rem 0; list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; font-weight: 600; }
+  .participants li { border-top: 1px solid var(--rule); padding-block: .5rem; }
+  .projects { display: flex; gap: .6rem 1.25rem; flex-wrap: wrap; list-style: none; padding: 0; font: 400 clamp(1.45rem, 2.15vw, 2rem)/1.5 var(--serif); }
+  .projects a { text-decoration-color: var(--amber); }
+  .research .link { margin-top: 1.5rem; }
+  @media (max-width: 58rem) {
+    .hero, .research, .duo { gap: 4%; }
+    h1 { font-size: 5.9vw; }
+    .routes a { padding-block: 1rem; font-size: 1.375rem; }
+    .routes small { font-size: .9rem; }
+    .arrow { width: 2.25rem; }
+  }
+  @media (max-width: 48rem) {
+    .hero, .research, .duo { grid-template-columns: 1fr; gap: 2rem; }
+    .hero { padding-block: 2.25rem 1.5rem; }
+    h1 { font-size: clamp(2.85rem, 12vw, 4.5rem); }
+    .lead { margin-block: 1rem 1.25rem; }
+    .map { order: 1; max-width: 16rem; }
+    .routes a { padding-block: .8rem; }
+    .participants { font-size: .95rem; }
+    .projects { gap: .5rem 1rem; }
+  }
+</style>
