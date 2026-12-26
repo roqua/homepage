@@ -99,12 +99,13 @@ const menu = [
     summary { display: grid; place-items: center; cursor: pointer; min-width: 2.5rem; min-height: 2.75rem; }
     summary::-webkit-details-marker { display: none; }
     details[open] path { d: path('M4 4L20 20M4 20L20 4'); }
-    details nav { padding: 1rem var(--gutter); background: var(--paper); border-block: 1px solid var(--rule); }
+    details nav { padding: 1rem 0; border-top: 1px solid var(--rule); }
     details a { display: block; padding-block: .6rem; }
     .bar { min-height: 5rem; gap: 1rem; }
     header:has(details[open]) .bar { flex-wrap: wrap; padding-top: 1rem; }
     details[open] { display: contents; }
-    details[open] nav { width: calc(100% + 2 * var(--gutter)); flex: none; margin-inline: calc(-1 * var(--gutter)); border-bottom: none; }
+    details[open]::details-content { width: 100%; }
+    details[open] nav { width: 100%; }
     footer .wrap { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 35rem) {
@@ -117,5 +118,9 @@ const menu = [
     .identity, footer .wrap > :last-child { grid-column: 1/-1; }
     footer p { max-width: none; }
   }
-  @media (max-width: 23rem) { .invitation svg { display: none; } }
+  @media (max-width: 23rem) {
+    .invitation svg { display: none; }
+    .invitation { padding-inline: .5rem; }
+    .bar { gap: .25rem; }
+  }
 </style>

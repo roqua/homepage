@@ -104,12 +104,18 @@ const projects = ['PETRA', 'NESDA', 'TRAILS', 'TRAILS Next', 'HoeGekIsNL', 'PHAM
   }
   @media (max-width: 48rem) {
     .hero, .research, .duo { grid-template-columns: 1fr; gap: 2rem; }
-    .hero { padding-block: 2.25rem 1.5rem; }
-    h1 { font-size: clamp(2.85rem, 12vw, 4.5rem); }
+    .hero { padding-block: 1.85rem 1rem; gap: 1.5rem; }
+    h1 { font-size: clamp(2.5rem, 12.5vw, 4.5rem); }
     .lead { margin-block: 1rem 1.25rem; }
     .map { order: 1; max-width: 16rem; }
-    .routes a { padding-block: .8rem; }
+    .routes a { padding-block: .7rem; }
     .participants { font-size: .95rem; }
     .projects { gap: .5rem 1rem; }
+  }
+  @media (max-width: 23rem) {
+    .hero { padding-block: 1.5rem .75rem; gap: 1.25rem; }
+    .lead { font-size: 1.0625rem; line-height: 1.45; }
+    .routes a { font-size: 1.25rem; gap: .45rem; }
+    .routes small { font-size: .84375rem; }
   }
 </style>

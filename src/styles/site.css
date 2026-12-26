@@ -79,6 +79,7 @@ svg, img { display: block; }
 .copy aside h2 { font-size: 1.625rem; margin-bottom: 1rem; }
 .copy aside p + p { margin-top: 1rem; }
 @media (max-width: 40rem) {
+  .copy p { hyphens: auto; hyphenate-limit-chars: 14 5 5; }
   .copy table { font-size: .9375rem; }
   .copy th, .copy td { padding: .8rem .45rem; hyphens: auto; }
   .copy th:first-child { width: 39%; }
