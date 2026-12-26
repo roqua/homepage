@@ -1,0 +1,12 @@
+---
+import Page from '../layouts/Page.astro'
+import Example from '../components/Example.astro'
+---
+<Page title="Zo werkt het"
+  intro="Een cliënt vult een vragenlijst in. RoQua berekent de score en laat in een grafiek zien hoe die verandert. Zo kunnen cliënt en behandelaar samen de uitkomsten bespreken."
+  related={[['Voor behandelaars', '/behandelaars/'], ['Vragenlijsten', '/vragenlijsten/'], ['Voor onderzoekers', '/onderzoek/']]}>
+  <Example />
+  <h2>Wat bespreek je samen?</h2>
+  <p>Een verandering in de score kan aanleiding zijn om een antwoord nog eens te bekijken. Wat ging deze keer anders? Herkent de cliënt dat in het dagelijks leven?</p>
+  <p>Bij Routine Outcome Monitoring (ROM) herhaal je metingen tijdens de behandeling. De behandelaar ziet de grafiek en de antwoorden via het <a href="/behandelaars/">elektronisch patiëntendossier</a>.</p>
+</Page>

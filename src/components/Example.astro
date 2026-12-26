@@ -1,0 +1,108 @@
+---
+// Verkort voorbeeld uit ontwerp 2. De schaal en alle antwoorden zijn fictief.
+const questions = [
+  'Ik heb buiten een rondje gelopen.',
+  'Ik heb met iemand koffie of thee gedronken.',
+  'Ik heb iets gedaan waar ik naar uitkeek.',
+]
+const options = ['Nooit', 'Zelden', 'Soms', 'Vaak', 'Altijd']
+const answers = [3, 2, 3]
+const previous = [2, 5, 4, 6]
+const total = answers.reduce((sum, n) => sum + n, 0)
+const max = questions.length * (options.length - 1)
+const x = (i: number) => 38 + i * 67
+const y = (score: number) => 155 - score * 10
+const last = previous.length
+---
+<p class="label">Voorbeeld, fictieve gegevens</p>
+<h2>Hoe vaak deed je dit deze week?</h2>
+<p>De vragen en antwoorden zijn verzonnen. Elk antwoord telt voor 0 (nooit) tot 4 punten (altijd).</p>
+<p id="try" hidden>Verander een antwoord en bekijk meteen de nieuwe score onder de vragen.</p>
+<noscript><p>Je ziet een ingevuld voorbeeld. Met JavaScript kun je de antwoorden aanpassen.</p></noscript>
+<div id="questions">
+  {questions.map((question, i) => (
+    <fieldset disabled>
+      <legend>{question}</legend>
+      <div class="options">
+        {options.map((option, value) => (
+          <label>
+            <input type="radio" name={`vraag-${i}`} value={value} checked={value === answers[i]} />
+            {option}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  ))}
+</div>
+<figure>
+  <figcaption>
+    <h3>Score per meting</h3>
+    <p aria-live="polite" aria-atomic="true">Deze week <strong><span id="score">{total}</span> van {max} punten</strong></p>
+  </figcaption>
+  <p class="sr">De eerdere scores waren {previous.join(', ')}.</p>
+  <svg viewBox="0 0 335 190" aria-hidden="true">
+    {[0, 3, 6, 9, 12].map(value =>
+      <g>
+        <path d={`M30 ${y(value)}H320`} stroke="#ccc3af" />
+        <text x="12" y={y(value)+5}>{value}</text>
+      </g>
+    )}
+    <polyline points={previous.map((v,i) => `${x(i)},${y(v)}`).join(' ')} />
+    <line id="segment" x1={x(last-1)} y1={y(previous[last-1])} x2={x(last)} y2={y(total)} />
+    {previous.map((v,i) =>
+      <g>
+        <circle cx={x(i)} cy={y(v)} r="4" />
+        <text x={x(i)} y="178">{i+1}</text>
+      </g>
+    )}
+    <text x={x(last)} y="178">Nu</text>
+    <g id="point" transform={`translate(${x(last)} ${y(total)})`}>
+      <circle r="6" fill="var(--coral)" />
+      <text y="-13">{total}</text>
+    </g>
+  </svg>
+</figure>
+<script>
+  const questions = document.querySelector('#questions')!
+  const segment = document.querySelector<SVGLineElement>('#segment')!
+  const point = document.querySelector('#point')!
+  function update() {
+    const checked = questions.querySelectorAll<HTMLInputElement>('input:checked')
+    const score = Array.from(checked).reduce((sum, input) => sum + Number(input.value), 0)
+    const y = 155 - score * 10
+    segment.setAttribute('y2', String(y))
+    point.setAttribute('transform', `translate(${segment.x2.baseVal.value} ${y})`)
+    point.querySelector('text')!.textContent = String(score)
+    document.querySelector('#score')!.textContent = String(score)
+  }
+  questions.addEventListener('change', update)
+  questions.querySelectorAll('fieldset').forEach(field => field.disabled = false)
+  document.querySelector('#try')!.removeAttribute('hidden')
+  update()
+</script>
+<style>
+  .label + h2 { margin-top: .75rem; }
+  fieldset { border: none; margin: 1.5rem 0 0; padding: 0; min-width: 0; }
+  legend { color: var(--ink); font-weight: 600; padding: 0; }
+  .options { display: grid; grid-template-columns: repeat(5, 1fr); gap: .45rem; margin-top: .75rem; }
+  label { display: grid; justify-items: center; gap: .4rem; border: 1px solid #838590; border-radius: .5rem; padding: .8rem 0; font-size: 1rem; color: var(--ink); }
+  input { margin: 0; accent-color: var(--ink); width: 1.15rem; height: 1.15rem; }
+  fieldset:enabled :is(input,label) { cursor: pointer; }
+  fieldset:enabled label:hover { background: var(--sand); }
+  label:has(:checked), fieldset:enabled label:has(:checked):hover { background: var(--amber); border-color: var(--ink); }
+  label:has(:focus-visible) { outline: 3px solid #1156b0; outline-offset: 2px; }
+  figure { margin-top: 2rem; background: var(--sand); border-radius: .75rem; padding: 1.5rem; }
+  figcaption { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  svg { width: min(100%, 30rem); margin: 1rem auto 0; }
+  polyline, circle, line { stroke: var(--ink); stroke-width: 2; }
+  polyline { fill: none; }
+  circle:not([fill]) { fill: var(--paper); }
+  text { fill: var(--ink); text-anchor: middle; font-size: 13px; }
+  #point text { font-weight: 700; font-size: 16px; }
+  @media (max-width: 38rem) {
+    .options { gap: .25rem; }
+    label { font-size: .8125rem; }
+    figure { padding: 1rem; }
+  }
+</style>

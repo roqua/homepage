@@ -6,5 +6,6 @@ export default defineConfig({
   outDir: './output',
   trailingSlash: 'always',
   build: { inlineStylesheets: 'never' },
+  vite: { build: { assetsInlineLimit: 0 } },
   devToolbar: { enabled: false },
 })
