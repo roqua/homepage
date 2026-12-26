@@ -1,0 +1,49 @@
+---
+import Page from '../layouts/Page.astro'
+import timeline from '../data/tijdlijn.json'
+const team = [
+  ['Erwin Veermans, MSc', 'Technisch projectleider, medeoprichter'],
+  ['Dennis Raven, PhD', 'Wetenschappelijk coördinator'],
+  ['Herman Hegeman, BAS', 'Systeembeheerder'],
+  ['Marten Veldthuis, MSc', 'Softwareontwikkelaar'],
+  ['Henk van der Veen, BSc', 'Softwareontwikkelaar'],
+  ['Danny Jager', 'Softwareontwikkelaar'],
+  ['Ellen Visser, PhD', 'Data-analist, trainer'],
+  ['Inge ten Vaarwerk, MSc', 'Ontwerp en advies vragenlijsten'],
+]
+---
+<Page title="Over ons"
+  intro="RoQua is een academisch project zonder winstoogmerk. GGZ-instellingen en het Universitair Centrum Psychiatrie (UCP) van het UMCG werken er samen aan."
+  related={[['Tijdlijn', '#tijdlijn'], ['Het team', '#team'], ['Werken bij RoQua', '#werken'], ['Deelnemen', '/deelnemen/']]}>
+  <h2>Begonnen in het noorden</h2>
+  <p>In het Rob Giel Onderzoekcentrum (RGOc) werken noordelijke GGZ-instellingen samen met het UCP. Daar ontstond het idee om zelf een applicatie te maken voor Routine Outcome Monitoring (ROM). Later sloten ook andere instellingen aan.</p>
+  <p>Alle deelnemers betalen jaarlijks een vast bedrag. Samen bekostigen ze zo het team binnen het UCP dat RoQua verder ontwikkelt. De Stuurgroep RoQua stuurt het team aan en houdt toezicht. In de stuurgroep zijn alle deelnemers vertegenwoordigd.</p>
+  <h2 id="tijdlijn">RoQua door de jaren heen</h2>
+  <ol>
+    {timeline.map(({jaar, titel, tekst}) => (
+      <li><time datetime={jaar}>{jaar}</time><div><h3>{titel}</h3><p>{tekst}</p></div></li>
+    ))}
+  </ol>
+  <h2 id="team">Het team</h2>
+  <p>In Groningen werken we aan de software en aan onderzoek. Samen met statistici ontwikkelen we nieuwe meetmethoden. We doen ook mee aan onderzoek naar herhaald meten en het gebruik van feedback in de behandeling.</p>
+  <table aria-labelledby="team">
+    <thead><tr><th scope="col">Naam</th><th scope="col">Rol</th></tr></thead>
+    <tbody>{team.map(([name, role]) => <tr><th scope="row">{name}</th><td>{role}</td></tr>)}</tbody>
+  </table>
+  <p>Sjoerd Sytema, PhD, is oud-medewerker en medeoprichter van RoQua.</p>
+  <h2 id="werken">Werken bij RoQua</h2>
+  <p>Je krijgt veel zelfstandigheid en de tijd om problemen goed op te lossen. We nemen het beoordelen van elkaars code serieus. We werken met Ruby on Rails, GraphQL, React, PostgreSQL, R/OpenCPU en Docker.</p>
+  <p>Ons kantoor is bij het UMCG in Groningen. We vergaderen digitaal en je kunt je eigen werktijden bepalen. Er lopen regelmatig stagiairs en afstudeerders mee van de Hanzehogeschool of de Rijksuniversiteit Groningen.</p>
+  <p>Interesse? Kom eens op de koffie. Mail ons via <a href="mailto:info@roqua.nl">info@roqua.nl</a>.</p>
+</Page>
+<style>
+  ol { padding: 1.4rem 0 0 .6rem; list-style: none; }
+  li { position: relative; display: grid; grid-template-columns: 6rem 1fr; gap: .75rem; padding-left: 2rem; }
+  li::before { content: ''; position: absolute; top: .3rem; left: -.5rem; border: 3px solid var(--ink); width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--amber); }
+  li:not(:last-child) { padding-bottom: 2rem; }
+  li:not(:last-child)::after { content: ''; position: absolute; top: 1.4rem; bottom: -.3rem; width: 2px; left: 0; background: var(--coral); }
+  time { font: 400 1.75rem/1 var(--serif); color: var(--rust); }
+  li p { margin-top: .5rem; }
+  table th:first-child { width: 44%; }
+  @media (max-width: 40rem) { li { grid-template-columns: 1fr; padding-left: 1.5rem; } }
+</style>

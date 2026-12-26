@@ -1,0 +1,27 @@
+---
+export const getStaticPaths = () => [
+  ['rom', '/behandelaars/', 'Voor behandelaars'],
+  ['about', '/over-ons/', 'Over ons'],
+  ['research', '/onderzoek/', 'Voor onderzoekers'],
+  ['career', '/over-ons/#werken', 'Werken bij RoQua'],
+  ['blog', '/', 'de startpagina'],
+].map(([oud, href, title]) => ({ params: { oud }, props: { href, title } }))
+
+const { href, title } = Astro.props
+---
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0; url=${href}`} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Pagina verhuisd · RoQua</title>
+  </head>
+  <body>
+    <main>
+      <h1>Deze pagina is verhuisd</h1>
+      <a href={href}>Ga naar {title}</a>
+    </main>
+  </body>
+</html>
