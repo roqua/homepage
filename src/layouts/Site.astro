@@ -18,6 +18,7 @@ const menu = [
 <html lang="nl">
   <head>
     <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · RoQua</title>
     <meta name="description" content={description} />
@@ -85,8 +86,11 @@ const menu = [
   .large { gap: clamp(1.5rem, 3vw, 3rem); margin-left: auto; }
   header a, footer a { text-decoration: none; }
   nav a:hover, nav a[aria-current], footer a:hover { text-decoration: underline; text-decoration-color: var(--coral); }
-  .invitation { background: var(--amber); border-radius: 2rem; gap: .65rem; padding: .62rem 1.25rem; font-weight: 650; }
-  .invitation:hover { color: var(--ink); background: #ffbb3c; }
+  .invitation { background: var(--amber); color: var(--navy); border-radius: 2rem; gap: .65rem; padding: .62rem 1.25rem; font-weight: 650; }
+  .invitation:hover { background: #ffbb3c; }
+  @media (prefers-color-scheme: dark) {
+    img[src="/roqua.svg"] { filter: invert(1) brightness(1.1); }
+  }
   details { display: none; }
   footer { background: var(--sand); font-size: 1rem; border-top: 1px solid var(--rule); }
   footer .wrap { display: grid; grid-template-columns: 1.5fr 1fr .85fr 1fr; gap: 2rem; padding-block: 3.5rem 4rem; }
