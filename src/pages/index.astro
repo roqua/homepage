@@ -7,13 +7,13 @@ import { routes } from '../data/routes'
 
 const projects = ['PETRA', 'NESDA', 'TRAILS', 'TRAILS Next', 'HoeGekIsNL', 'PHAMOUS', 'ROM-GPS', 'MOPHAR']
 ---
-<Site title="Samen meten in de GGZ" description="Met RoQua zetten behandelaars en onderzoekers online vragenlijsten uit. Ontwikkeld door en voor de GGZ, zonder winstoogmerk.">
+<Site title="Samen meten in de GGZ" description="Met RoQua zetten zorginstellingen en onderzoekers online vragenlijsten uit. Ontwikkeld door en voor de GGZ, zonder winstoogmerk.">
   <div class="opening">
     <div class="wrap hero">
       <div>
         <h1>Samen meten<br/>in de GGZ<span>.</span></h1>
         <p class="lead">
-          Met RoQua zetten behandelaars en onderzoekers online vragenlijsten uit.
+          Met RoQua zetten zorginstellingen en onderzoekers online vragenlijsten uit.
           GGZ-instellingen en het UMCG ontwikkelen RoQua samen, zonder winstoogmerk.
         </p>
         <a class="action" href="/zo-werkt-het/">
@@ -69,7 +69,7 @@ const projects = ['PETRA', 'NESDA', 'TRAILS', 'TRAILS Next', 'HoeGekIsNL', 'PHAM
   h1 { font-size: clamp(3.6rem, 6.05vw, 5.6rem); line-height: 1.04; letter-spacing: -.042em; }
   h1 span { color: var(--coral); }
   .lead { max-width: 32rem; margin-block: 1.5rem 1.9rem; }
-  .routes { border-top: 1px solid var(--rule); }
+  .routes { display: grid; grid-auto-rows: 1fr; align-self: stretch; border-top: 1px solid var(--rule); }
   .routes a {
     display: flex;
     align-items: center;
@@ -108,7 +108,6 @@ const projects = ['PETRA', 'NESDA', 'TRAILS', 'TRAILS Next', 'HoeGekIsNL', 'PHAM
     h1 { font-size: clamp(2.5rem, 12.5vw, 4.5rem); }
     .lead { margin-block: 1rem 1.25rem; }
     .map { order: 1; max-width: 16rem; }
-    .routes a { padding-block: .7rem; }
     .participants { font-size: .95rem; }
     .projects { gap: .5rem 1rem; }
   }
