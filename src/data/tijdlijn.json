@@ -38,8 +38,8 @@
   },
   {
     "jaar": "2014",
-    "titel": "De basis voor PETRA",
-    "tekst": "RoQua vormt de technische basis voor PETRA, een project voor gepersonaliseerde dagboekmetingen."
+    "titel": "Eén installatie voor iedereen",
+    "tekst": "RoQua stapt over op een multi-tenant opzet. Daardoor kunnen we makkelijker nieuwe instellingen en onderzoeken bedienen."
   },
   {
     "jaar": "2015",
@@ -47,16 +47,9 @@
     "tekst": "Naast de CSV-export komt er een uitgebreide SQLite-export."
   },
   {
-    "jaar": "20xx",
-    "titel": "De koppeling met Nedap ONS",
-    "tekst": "Nog in te vullen.",
-    "voorlopig": true
-  },
-  {
-    "jaar": "20xx",
-    "titel": "De koppeling met Epic",
-    "tekst": "Nog in te vullen.",
-    "voorlopig": true
+    "jaar": "2018",
+    "titel": "De start van RQ-MIS",
+    "tekst": "Het managementinformatiesysteem RQ-MIS verzamelt via de vertrouwde derde partij ZorgTTP gepseudonimiseerde gegevens van samenwerkende GGZ-instellingen, voor gekwalificeerde onderzoekers."
   },
   {
     "jaar": "2021",
