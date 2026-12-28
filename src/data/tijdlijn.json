@@ -1,5 +1,22 @@
 [
   {
+    "jaar": "2006",
+    "titel": "RoQua begint",
+    "tekst": "Noordelijke GGZ-instellingen en het UCP van het UMCG beginnen samen aan een eigen applicatie voor Routine Outcome Monitoring."
+  },
+  {
+    "jaar": "20xx",
+    "titel": "De eerste deelnemende instellingen",
+    "tekst": "Nog in te vullen.",
+    "voorlopig": true
+  },
+  {
+    "jaar": "20xx",
+    "titel": "De Stuurgroep RoQua",
+    "tekst": "Nog in te vullen.",
+    "voorlopig": true
+  },
+  {
     "jaar": "2014",
     "titel": "De basis voor PETRA",
     "tekst": "RoQua vormt de technische basis voor PETRA, een project voor gepersonaliseerde dagboekmetingen."
@@ -8,6 +25,18 @@
     "jaar": "2015",
     "titel": "De eerste versienotities",
     "tekst": "Vanaf maart houdt het team in versienotities bij wat er aan RoQua verandert."
+  },
+  {
+    "jaar": "20xx",
+    "titel": "De koppeling met Nedap ONS",
+    "tekst": "Nog in te vullen.",
+    "voorlopig": true
+  },
+  {
+    "jaar": "20xx",
+    "titel": "De koppeling met Epic",
+    "tekst": "Nog in te vullen.",
+    "voorlopig": true
   },
   {
     "jaar": "2021",

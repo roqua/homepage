@@ -2,7 +2,6 @@
 import Page from '../layouts/Page.astro'
 import timeline from '../data/tijdlijn.json'
 const team = [
-  ['Erwin Veermans, MSc', 'Technisch projectleider, medeoprichter'],
   ['Dennis Raven, PhD', 'Wetenschappelijk coördinator'],
   ['Herman Hegeman, BAS', 'Systeembeheerder'],
   ['Marten Veldthuis, MSc', 'Softwareontwikkelaar'],
@@ -10,18 +9,21 @@ const team = [
   ['Danny Jager', 'Softwareontwikkelaar'],
   ['Ellen Visser, PhD', 'Data-analist, trainer'],
   ['Inge ten Vaarwerk, MSc', 'Ontwerp en advies vragenlijsten'],
+  ['Berno Reitsma', 'Nog in te vullen'],
 ]
 ---
 <Page title="Over ons"
   intro="RoQua is een academisch project zonder winstoogmerk. GGZ-instellingen en het Universitair Centrum Psychiatrie (UCP) van het UMCG werken er samen aan."
   related={[['Tijdlijn', '#tijdlijn'], ['Het team', '#team'], ['Werken bij RoQua', '#werken'], ['Deelnemen', '/deelnemen/']]}>
   <h2>Begonnen in het noorden</h2>
-  <p>In het Rob Giel Onderzoekcentrum (RGOc) werken noordelijke GGZ-instellingen samen met het UCP. Daar ontstond het idee om zelf een applicatie te maken voor Routine Outcome Monitoring (ROM). Later sloten ook andere instellingen aan.</p>
+  <p>In het Rob Giel Onderzoekcentrum (RGOc) werken noordelijke GGZ-instellingen samen met het UCP. Daar ontstond het idee om zelf een applicatie te maken voor Routine Outcome Monitoring (ROM). In 2006 begon RoQua. Later sloten ook andere instellingen aan.</p>
   <p>Alle deelnemers betalen jaarlijks een vast bedrag. Samen bekostigen ze zo het team binnen het UCP dat RoQua verder ontwikkelt. De Stuurgroep RoQua stuurt het team aan en houdt toezicht. In de stuurgroep zijn alle deelnemers vertegenwoordigd.</p>
   <h2 id="tijdlijn">RoQua door de jaren heen</h2>
   <ol>
-    {timeline.map(({jaar, titel, tekst}) => (
-      <li><time datetime={jaar}>{jaar}</time><div><h3>{titel}</h3><p>{tekst}</p></div></li>
+    {timeline.map(({jaar, titel, tekst, voorlopig}) => voorlopig ? (
+      <li class="voorlopig"><span class="jaar">{jaar}</span><div><h3>{titel}</h3><p>{tekst}</p></div></li>
+    ) : (
+      <li><time class="jaar" datetime={jaar}>{jaar}</time><div><h3>{titel}</h3><p>{tekst}</p></div></li>
     ))}
   </ol>
   <h2 id="team">Het team</h2>
@@ -42,7 +44,10 @@ const team = [
   li::before { content: ''; position: absolute; top: .3rem; left: -.5rem; border: 3px solid var(--ink); width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--amber); }
   li:not(:last-child) { padding-bottom: 2rem; }
   li:not(:last-child)::after { content: ''; position: absolute; top: 1.4rem; bottom: -.3rem; width: 2px; left: 0; background: var(--coral); }
-  time { font: 400 1.75rem/1 var(--serif); color: var(--rust); }
+  .jaar { font: 400 1.75rem/1 var(--serif); color: var(--rust); }
+  /* Placeholder entries in tijdlijn.json ("voorlopig": true) until the real milestones are known. */
+  li.voorlopig::before { background: var(--paper); border-style: dashed; }
+  li.voorlopig > div { border: 2px dashed var(--coral); border-radius: .5rem; padding: .5rem .75rem; }
   li p { margin-top: .5rem; }
   table th:first-child { width: 44%; }
   @media (max-width: 40rem) { li { grid-template-columns: 1fr; padding-left: 1.5rem; } }
