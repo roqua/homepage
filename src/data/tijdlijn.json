@@ -36,6 +36,11 @@
     "tekst": "Voor het eerst zet RoQua metingen automatisch uit volgens een protocol."
   },
   {
+    "jaar": "2013",
+    "titel": "Ruimte voor kleine onderzoeken",
+    "tekst": "Het team begint aan de ontwikkeling waarmee ook kleine onderzoeksprojecten op RoQua kunnen draaien."
+  },
+  {
     "jaar": "2014",
     "titel": "Eén installatie voor iedereen",
     "tekst": "RoQua stapt over op een multi-tenant opzet. Daardoor kunnen we makkelijker nieuwe instellingen en onderzoeken bedienen."
