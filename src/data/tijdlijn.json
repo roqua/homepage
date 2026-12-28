@@ -36,19 +36,9 @@
     "tekst": "Voor het eerst zet RoQua metingen automatisch uit volgens een protocol."
   },
   {
-    "jaar": "2012",
-    "titel": "Berichten per sms",
-    "tekst": "Naast e-mail kan RoQua nu ook sms-berichten sturen."
-  },
-  {
     "jaar": "2014",
     "titel": "Eén installatie voor iedereen",
     "tekst": "RoQua stapt over op een multi-tenant opzet. Daardoor kunnen we makkelijker nieuwe instellingen en onderzoeken bedienen."
-  },
-  {
-    "jaar": "2015",
-    "titel": "Uitgebreide exports",
-    "tekst": "Naast de CSV-export komt er een uitgebreide SQLite-export."
   },
   {
     "jaar": "2018",
