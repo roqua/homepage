@@ -17,14 +17,34 @@
     "voorlopig": true
   },
   {
+    "jaar": "2009",
+    "titel": "Inloggen vanuit het EPD",
+    "tekst": "De eerste single sign-on vanuit een EPD. Voor patiëntgegevens in RoQua is geen aparte gebruikersnaam en wachtwoord meer nodig."
+  },
+  {
+    "jaar": "2010",
+    "titel": "Een eigen vragenlijstsysteem",
+    "tekst": "RoQua stapt over van Unipark naar een eigen systeem voor vragenlijsten."
+  },
+  {
+    "jaar": "2011",
+    "titel": "Protocollen worden automatisch",
+    "tekst": "Voor het eerst zet RoQua metingen automatisch uit volgens een protocol."
+  },
+  {
+    "jaar": "2012",
+    "titel": "Berichten per sms",
+    "tekst": "Naast e-mail kan RoQua nu ook sms-berichten sturen."
+  },
+  {
     "jaar": "2014",
     "titel": "De basis voor PETRA",
     "tekst": "RoQua vormt de technische basis voor PETRA, een project voor gepersonaliseerde dagboekmetingen."
   },
   {
     "jaar": "2015",
-    "titel": "De eerste versienotities",
-    "tekst": "Vanaf maart houdt het team in versienotities bij wat er aan RoQua verandert."
+    "titel": "Uitgebreide exports",
+    "tekst": "Naast de CSV-export komt er een uitgebreide SQLite-export."
   },
   {
     "jaar": "20xx",
@@ -42,5 +62,10 @@
     "jaar": "2021",
     "titel": "Het dagboek in het EPD",
     "tekst": "Het PETRA-dagboek komt beschikbaar in de elektronische patiëntendossiers van de GGZ-instellingen die aan RoQua verbonden zijn."
+  },
+  {
+    "jaar": "2023",
+    "titel": "Een eigen cliëntenportaal",
+    "tekst": "RoQua krijgt een eigen cliëntenportaal en een vernieuwde versie van het vragenlijstsysteem."
   }
 ]
