@@ -102,3 +102,6 @@ svg, img { display: block; }
   .copy th:first-child { width: 39%; }
   .copy aside { padding: 1.25rem; }
 }
+
+/* Content that still has to be filled in before launch. */
+.todo { border: 2px dashed var(--coral); border-radius: .3rem; padding: 0 .35rem; font-style: italic; }
