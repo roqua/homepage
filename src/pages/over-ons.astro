@@ -1,15 +1,6 @@
 ---
 import Page from '../layouts/Page.astro'
 import timeline from '../data/tijdlijn.json'
-const team = [
-  ['Dennis Raven, PhD', 'Wetenschappelijk coördinator'],
-  ['Herman Hegeman, BAS', 'Systeembeheerder'],
-  ['Marten Veldthuis, MSc', 'Softwareontwikkelaar'],
-  ['Henk van der Veen, BSc', 'Softwareontwikkelaar'],
-  ['Ellen Visser, PhD', 'Data-analist, trainer'],
-  ['Inge ten Vaarwerk, MSc', 'Ontwerp en advies vragenlijsten'],
-  ['Berno Reitsma', 'Softwareontwikkelaar'],
-]
 ---
 <Page title="Over ons"
   intro="RoQua is een academisch project zonder winstoogmerk. GGZ-instellingen en het Universitair Centrum Psychiatrie (UCP) van het UMCG werken er samen aan."
@@ -27,11 +18,10 @@ const team = [
   </ol>
   <h2 id="team">Het team</h2>
   <p>In Groningen werken we aan de software en aan onderzoek. Samen met statistici ontwikkelen we nieuwe meetmethoden. We doen ook mee aan onderzoek naar herhaald meten en het gebruik van feedback in de behandeling.</p>
-  <table aria-labelledby="team">
-    <thead><tr><th scope="col">Naam</th><th scope="col">Rol</th></tr></thead>
-    <tbody>{team.map(([name, role]) => <tr><th scope="row">{name}</th><td>{role}</td></tr>)}</tbody>
-  </table>
-  <p>Sjoerd Sytema, PhD, is oud-medewerker en medeoprichter van RoQua.</p>
+  <div class="voorlopig">
+    <p><strong>Nog in te vullen.</strong> Hier komt het overzicht van het team.</p>
+    <p>Vraag aan het team: willen jullie met naam op de site? En wat willen we doen met oudgedienden?</p>
+  </div>
   <h2 id="werken">Werken bij RoQua</h2>
   <p>Je krijgt veel zelfstandigheid en de tijd om problemen goed op te lossen. We nemen het beoordelen van elkaars code serieus. We werken met Ruby on Rails, GraphQL, React, PostgreSQL, R/OpenCPU en Docker.</p>
   <p>Ons kantoor is bij het UMCG in Groningen. We vergaderen digitaal en je kunt je eigen werktijden bepalen. Er lopen regelmatig stagiairs en afstudeerders mee van de Hanzehogeschool of de Rijksuniversiteit Groningen.</p>
@@ -48,6 +38,7 @@ const team = [
   li.voorlopig::before { background: var(--paper); border-style: dashed; }
   li.voorlopig > div { border: 2px dashed var(--coral); border-radius: .5rem; padding: .5rem .75rem; }
   li p { margin-top: .5rem; }
-  table th:first-child { width: 44%; }
+  div.voorlopig { border: 2px dashed var(--coral); border-radius: .5rem; padding: .75rem 1rem; margin-top: 1rem; }
+  div.voorlopig p + p { margin-top: .5rem; }
   @media (max-width: 40rem) { li { grid-template-columns: 1fr; padding-left: 1.5rem; } }
 </style>
