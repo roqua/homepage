@@ -1,9 +1,10 @@
 ---
 import Page from '../layouts/Page.astro'
+import publicaties from '../data/publicaties.json'
 ---
 <Page title="Voor onderzoekers"
   intro="Het UMCG heeft RoQua formeel erkend als onderzoeksinstrument. Je kunt vragenlijsten afnemen binnen één instelling of bij meerdere instellingen tegelijk."
-  related={[['Wat kost het?', '#kosten'], ['Onderzoeksprojecten', '#projecten'], ['Vragenlijsten', '/vragenlijsten/'], ['Privacy', '/privacy/']]}>
+  related={[['Wat kost het?', '#kosten'], ['Onderzoeksprojecten', '#projecten'], ['Publicaties', '/publicaties/'], ['Vragenlijsten', '/vragenlijsten/'], ['Privacy', '/privacy/']]}>
   <h2>Drie soorten deelnemers</h2>
   <h3>GGZ-cliënten via hun EPD</h3>
   <p>Voor deelnemers die in het elektronisch patiëntendossier (EPD) van de instelling staan, gebruik je dezelfde koppeling als bij Routine Outcome Monitoring (ROM). Dat kan ook bij multicenteronderzoek.</p>
@@ -32,6 +33,7 @@ import Page from '../layouts/Page.astro'
     <div><dt>TRAILS</dt><dd>Volgt een grote groep jongeren uit Noord-Nederland vanaf hun elfde tot ver in de volwassenheid.</dd></div>
     <div><dt>TRAILS Next</dt><dd>De volgende generatie: sinds 2015 volgt TRAILS ook de kinderen van TRAILS-deelnemers, vanaf de zwangerschap.</dd></div>
   </dl>
+  <p>Onderzoekers publiceren over hun werk met RoQua. We vonden al {publicaties.length} wetenschappelijke artikelen: bekijk de <a href="/publicaties/">publicaties</a>.</p>
   <aside>
     <h2>RoQua gebruiken voor je onderzoek?</h2>
     <p>Bespreek je onderzoeksopzet met het team via <a href="mailto:support@roqua.nl">support@roqua.nl</a>.</p>

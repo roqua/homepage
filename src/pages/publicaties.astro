@@ -1,0 +1,34 @@
+---
+import Page from '../layouts/Page.astro'
+import publicaties from '../data/publicaties.json'
+
+// Gevonden door in de volledige teksten van Europe PMC op "RoQua" te zoeken en per artikel
+// na te gaan of RoQua voor het onderzoek is gebruikt. Overzichtsartikelen die RoQua alleen
+// noemen, staan er niet in.
+const jaren = [...new Set(publicaties.map((p) => p.jaar))].sort((a, b) => b - a)
+---
+<Page title="Publicaties"
+  intro="Onderzoekers gebruiken RoQua om vragenlijsten en dagboeken af te nemen. Hier vind je wetenschappelijke artikelen over dat onderzoek."
+  related={[['Onderzoek met RoQua', '/onderzoek/'], ['Onderzoeksprojecten', '/onderzoek/#projecten'], ['Contact', '/contact/']]}>
+  <p>Deze artikelen gaan over onderzoek waarvoor RoQua is gebruikt, meestal om de gegevens te verzamelen. De lijst is niet volledig: niet elk artikel vermeldt welke software is gebruikt. Mist er een artikel? Mail het naar <a href="mailto:support@roqua.nl">support@roqua.nl</a>.</p>
+  {jaren.map((jaar) => (
+    <section>
+      <h2>{jaar}</h2>
+      <ul class="publicaties">
+        {publicaties.filter((p) => p.jaar === jaar).map((p) => (
+          <li>
+            <a href={`https://doi.org/${p.doi}`} lang="en">{p.titel}</a>
+            <span>{p.auteur}, <i lang="en">{p.tijdschrift}</i></span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Page>
+<style>
+  .publicaties { list-style: none; padding: 0; margin: 0; }
+  .publicaties li { display: grid; gap: .25rem; padding-block: 1rem; border-bottom: 1px solid var(--rule); }
+  .publicaties li:first-child { border-top: 1px solid var(--rule); }
+  .publicaties a { font-weight: 600; }
+  .publicaties span { font-size: 1rem; }
+</style>
