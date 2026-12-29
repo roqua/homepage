@@ -21,17 +21,25 @@ import Page from '../layouts/Page.astro'
   <p>Je betaalt één vast standaardbedrag: <span class="todo">bedrag en periode nog in te vullen</span>. Stuur je deelnemers sms-berichten, dan komen de sms-kosten daar nog bij.</p>
   <p>Voor dat bedrag zetten we je vragenlijsten in RoQua. We denken mee over wat wel en niet werkt, en we helpen je om alles op te zetten en in te stellen.</p>
   <h2 id="projecten">Onderzoeksprojecten</h2>
-  <p>Een selectie van projecten die RoQua gebruiken of hebben gebruikt.</p>
-  <table aria-labelledby="projecten">
-    <thead><tr><th scope="col">Project</th><th scope="col">Achtergrond</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">PETRA</th><td>Gepersonaliseerde dagboekmetingen. RoQua vormt de technische basis voor <a href="https://umcgresearch.org/petra/ontwikkeling">het PETRA-dagboek</a>.</td></tr>
-      <tr><th scope="row">PHAMOUS, ROM-GPS en MOPHAR</th><td>Langlopende studies, volgens het <a href="https://www.rgoc.nl/onderzoek/routine-outcome-quality-assessment-roqua/">Rob Giel Onderzoekcentrum</a>.</td></tr>
-      <tr><th scope="row">NESDA, TRAILS, TRAILS Next en HoeGekIsNL</th><td>Bij HoeGekIsNL is het ICPE van de Rijksuniversiteit Groningen betrokken.</td></tr>
-    </tbody>
-  </table>
+  <p>Er draaien al honderden onderzoeksprojecten op RoQua. Een paar daarvan:</p>
+  <dl class="projects">
+    <div><dt>PETRA</dt><dd>Gepersonaliseerde dagboekmetingen in de GGZ. RoQua vormt de technische basis voor <a href="https://umcgresearch.org/petra/ontwikkeling">het PETRA-dagboek</a>. Sinds 2021 staat het dagboek ook in de EPD's van de aangesloten GGZ-instellingen.</dd></div>
+    <div><dt>HoeGekIsNL</dt><dd>Iedereen in Nederland kon hier online de eigen psychische gezondheid meten, met vragenlijsten en een dagboekstudie. Deelnemers kregen een persoonlijk rapport over patronen in hun gevoelens en gedrag. Een initiatief van het ICPE in Groningen.</dd></div>
+    <div><dt>PHAMOUS</dt><dd>Een jaarlijkse screening voor mensen met een psychotische stoornis in Noord-Nederland, sinds 2006. Naast klachten en functioneren kijkt PHAMOUS naar medicatie, lichamelijke gezondheid en leefstijl.</dd></div>
+    <div><dt>MOPHAR</dt><dd>Volgt de uitkomsten en bijwerkingen van psychofarmaca bij ambulante cliënten. Een verpleegkundige doet de lichamelijke screening en geeft de uitkomsten door aan de behandelaar.</dd></div>
+    <div><dt>ROM-GPS</dt><dd>Volgt ouderen met een affectieve stoornis, zoals een depressie, in de specialistische ouderenpsychiatrie. Hoe pakt de behandeling uit, en welke rol spelen kenmerken die met leeftijd samenhangen?</dd></div>
+    <div><dt>NESDA</dt><dd>De Nederlandse Studie naar Depressie en Angst volgt sinds 2004 duizenden mensen met en zonder depressie of angststoornis, om het beloop op lange termijn te begrijpen.</dd></div>
+    <div><dt>TRAILS</dt><dd>Volgt een grote groep jongeren uit Noord-Nederland vanaf hun elfde tot ver in de volwassenheid.</dd></div>
+    <div><dt>TRAILS Next</dt><dd>De volgende generatie: sinds 2015 volgt TRAILS ook de kinderen van TRAILS-deelnemers, vanaf de zwangerschap.</dd></div>
+  </dl>
   <aside>
     <h2>RoQua gebruiken voor je onderzoek?</h2>
     <p>Bespreek je onderzoeksopzet met het team via <a href="mailto:support@roqua.nl">support@roqua.nl</a>.</p>
   </aside>
 </Page>
+<style>
+  .projects > div { padding-block: 1rem; border-bottom: 1px solid var(--rule); }
+  .projects > div:first-child { border-top: 1px solid var(--rule); }
+  .projects dt { font: 400 1.25rem/1.2 var(--serif); }
+  .projects dd { margin: .35rem 0 0; }
+</style>
