@@ -1,26 +1,43 @@
 ---
 import Page from '../layouts/Page.astro'
 ---
-<Page title="Privacy en beveiliging"
-  intro="RoQua maakt deel uit van het UMCG, binnen de afdeling Universitair Centrum Psychiatrie (UCP). In de zin van de AVG is RoQua verwerker."
-  related={[['Privacyverklaring van het UMCG', 'https://www.umcg.nl/privacy'], ['Koppelingen', '/koppelingen/'], ['Contact', '/contact/']]}>
-  <h2>Verwerking van gegevens</h2>
-  <p>RoQua heeft verwerkersovereenkomsten met de klanten en met de organisaties waaraan onderzoekers verbonden zijn.</p>
-  <p>De integriteit van vragenlijsten, scores en rapportages weegt even zwaar als vertrouwelijkheid.</p>
-  <h2 id="maatregelen">Beveiliging en hosting</h2>
-  <table aria-labelledby="maatregelen">
-    <thead><tr><th scope="col">Onderdeel</th><th scope="col">Maatregel</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Hosting</th><td>De applicatie en de database draaien op eigen hardware in een serverruimte op het UMCG-terrein in Groningen.</td></tr>
-      <tr><th scope="row">Verbindingen</th><td>Verbindingen zijn versleuteld (SSL/TLS). HL7-verkeer loopt over VPN’s tussen de instelling en RoQua.</td></tr>
-      <tr><th scope="row">Inloggen</th><td>Beheerders loggen in met tweestapsverificatie. Voor cliënten is tweestapsverificatie optioneel.</td></tr>
-      <tr><th scope="row">Scores</th><td>RoQua berekent scores zonder naam, BSN of geboortedatum.</td></tr>
-      <tr><th scope="row">Software</th><td>Een tweede ontwikkelaar beoordeelt elke wijziging in de software. Een geautomatiseerde reeks tests controleert de wijziging ook.</td></tr>
-      <tr><th scope="row">Logbestanden</th><td>Op een centrale server worden logbestanden onveranderbaar gemaakt. Elke dag wordt een ondertekende controlesom vastgelegd. Zo is achteraf te controleren of de bestanden nog intact zijn.</td></tr>
-    </tbody>
-  </table>
-  <h2>Subverwerkers</h2>
-  <p>Voor e-mail, sms en ondersteuning schakelt RoQua subverwerkers in. Wil je weten welke? Mail naar <a href="mailto:info@roqua.nl">info@roqua.nl</a>.</p>
-  <h2>Informatiebeveiliging</h2>
+<Page title="Privacy"
+  intro="Vul je vragenlijsten in via RoQua, of kreeg je een e-mail of sms van ons? Hier lees je wat er met je gegevens gebeurt en bij wie je terechtkunt."
+  related={[['Uitnodiging gekregen?', '/uitnodiging/'], ['Privacyverklaring van het UMCG', 'https://www.umcg.nl/privacy'], ['Contact', '/contact/']]}>
+  <h2>Waarom krijg ik berichten van RoQua?</h2>
+  <p>Zorginstellingen en onderzoekers gebruiken RoQua om vragenlijsten te versturen. Je zorginstelling of het onderzoek waaraan je meedoet, heeft RoQua gevraagd om je uit te nodigen of je eraan te herinneren. Daarom krijg je een e-mail of sms van ons.</p>
+
+  <h2>Wie is verantwoordelijk voor mijn gegevens?</h2>
+  <p>De organisatie die je heeft uitgenodigd. Die bepaalt welke vragenlijsten je krijgt en wat er met de uitkomsten gebeurt. RoQua verwerkt je gegevens in hun opdracht. Daarover hebben we afspraken gemaakt in een verwerkersovereenkomst.</p>
+  <p>RoQua is onderdeel van het Universitair Centrum Psychiatrie (UCP) van het UMCG in Groningen.</p>
+
+  <h2>Welke gegevens gebruikt RoQua?</h2>
+  <ul>
+    <li>Gegevens om je uit te nodigen, zoals je naam en je e-mailadres of telefoonnummer.</li>
+    <li>Je geboortedatum, bijvoorbeeld omdat sommige scores afhangen van je leeftijd.</li>
+    <li>Je antwoorden op de vragenlijsten.</li>
+  </ul>
+  <p>Welke gegevens precies, hangt af van de organisatie die je heeft uitgenodigd.</p>
+
+  <h2>Waar staan mijn gegevens?</h2>
+  <p>In Nederland. RoQua draait op eigen servers in een beveiligde serverruimte op het terrein van het UMCG in Groningen. Je antwoorden en scores blijven daar: ze gaan niet naar andere landen en niet naar grote techbedrijven. De verbinding met RoQua is versleuteld.</p>
+  <p>Voor het versturen van e-mail en sms en voor onze helpdesk werken we met andere bedrijven. Voor een e-mail of sms krijgen ze alleen wat nodig is om het bericht te bezorgen, zoals je e-mailadres of telefoonnummer. Je antwoorden krijgen ze niet.</p>
   <p>RoQua werkt aan een eigen informatiebeveiligingsmanagementsysteem volgens NEN 7510 en ISO/IEC 27001.</p>
+
+  <h2>Wie kan mijn gegevens zien?</h2>
+  <p>Je behandelaar of de onderzoeker, en soms jij ook. Medewerkers van RoQua kijken alleen in je gegevens als dat nodig is om een probleem op te lossen, bijvoorbeeld als je zorginstelling om hulp vraagt.</p>
+
+  <h2>Wat gebeurt er met mijn antwoorden?</h2>
+  <p>RoQua berekent de scores en maakt er een overzicht van voor je behandelaar of de onderzoeker. RoQua gebruikt je gegevens alleen in opdracht van de organisatie die je heeft uitgenodigd. We verkopen ze niet en gebruiken ze niet voor reclame.</p>
+  <p>Of je antwoorden ook voor wetenschappelijk onderzoek worden gebruikt, bepaalt je zorginstelling of het onderzoek. Vraag het hen als je dat wilt weten.</p>
+
+  <h2>Mijn gegevens inzien, verbeteren of laten verwijderen</h2>
+  <p>Neem contact op met de organisatie die je heeft uitgenodigd. Die beslist over je gegevens. Weet je niet wie dat is? Mail naar <a href="mailto:info@roqua.nl">info@roqua.nl</a>, dan helpen we je verder.</p>
+  <p>Heb je vragen over je behandeling? Die kunnen wij niet beantwoorden. Stel ze aan je eigen behandelaar.</p>
+
+  <h2>Een klacht</h2>
+  <p>Ben je niet tevreden over hoe er met je gegevens wordt omgegaan? Bespreek het eerst met de organisatie die je heeft uitgenodigd. Kom je er samen niet uit? Dan kun je een klacht indienen bij de <a href="https://www.autoriteitpersoonsgegevens.nl/">Autoriteit Persoonsgegevens</a>.</p>
+
+  <h2>Deze website</h2>
+  <p>Deze website gebruikt geen cookies en laadt niets van andere partijen.</p>
 </Page>
