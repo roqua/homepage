@@ -1,0 +1,34 @@
+---
+// Een dagboekstudie: elke lijn is een dag, elke piek een meting. Getekend als de kaart:
+// horizontale lijnen die omhoog komen, de voorste rij dekt de achterste af.
+let seed = 11
+const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+
+const days = Array.from({length: 9}, (_, day) => {
+  const base = 62 + day * 19
+  // Meestal een rustige meting, af en toe een uitschieter.
+  const peaks = Array.from({length: 9}, (_, i) => {
+    const high = random() < .3
+    return {x: 60 + i * 165 + (random() - .5) * 70, h: high ? 30 + random() * 25 : 3 + random() * 9, w: 22 + random() * 18}
+  })
+  const points = []
+  for (let x = -5; x <= 1445; x += 5) {
+    const y = peaks.reduce((sum, p) => sum + p.h * Math.exp(-((x - p.x) ** 2) / (2 * p.w ** 2)), 0)
+    points.push(`${x} ${(base - y).toFixed(1)}`)
+  }
+  return {d: 'M' + points.join('L'), midden: day === 3 || day === 4}
+})
+---
+<svg class="dagboek" viewBox="0 0 1440 228" fill="none" aria-hidden="true">
+  {days.map(({d, midden}) => <>
+    <path d={`${d}L1445 228L-5 228Z`} fill="var(--paper)" stroke="none" />
+    <path d={d} class:list={{midden}} />
+  </>)}
+</svg>
+<style>
+  .dagboek { display: block; width: 100%; height: auto; stroke: var(--coral); stroke-width: 3.2; stroke-linejoin: round; }
+  .midden { stroke: #df8c04; }
+  @media (max-width: 46rem) {
+    .dagboek { width: 175%; margin-left: -40%; stroke-width: 4.5; }
+  }
+</style>
